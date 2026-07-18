@@ -3,9 +3,8 @@ bin
 *.launch
 .settings
 .metadata
-.classpath
+.cla*
 .project
-libs/
 
 # idea
 out
@@ -17,10 +16,10 @@ out
 # gradle
 build
 .gradle
+deploy.properties
 
 # other
-eclipse
 run
-
-# Files from Forge MDK
-forge*changelog.txt
+logs
+libs
+repo
