@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -47,9 +48,7 @@ public class ItemSimilsax extends ItemFlib {
     final Block otherBlock = otherState.getBlock();
     final boolean canSkip = this.isAdvanced();
     if (canBuildHere(world, pos)) {
-      stack.hurtAndBreak(1, player, (p) -> {
-        stack.setCount(0);
-      });
+      stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
       if (!player.isCreative()) {
         for (int i = 0; i < player.getInventory().items.size(); ++i) {
           ItemStack localStack = player.getInventory().getItem(i);
