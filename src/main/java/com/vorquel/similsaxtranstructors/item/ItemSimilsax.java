@@ -50,7 +50,7 @@ public class ItemSimilsax extends ItemFlib {
     if (canBuildHere(world, pos)) {
       stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
       if (!player.isCreative()) {
-        for (int i = 0; i < player.getInventory().items.size(); ++i) {
+        for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); ++i) {
           ItemStack localStack = player.getInventory().getItem(i);
           if (!localStack.isEmpty() && ItemStack.isSameItem(localStack, blockStack)) {
             player.getInventory().removeItem(i, 1);

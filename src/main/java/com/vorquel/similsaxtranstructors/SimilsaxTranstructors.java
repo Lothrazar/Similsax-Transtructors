@@ -4,7 +4,7 @@ import com.lothrazar.library.render.RenderBlockOverlay;
 import com.vorquel.similsaxtranstructors.item.ItemSimilsax;
 import com.vorquel.similsaxtranstructors.registry.ConfigHandlerST;
 import com.vorquel.similsaxtranstructors.registry.SimilsaxRegistry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -23,9 +23,11 @@ public class SimilsaxTranstructors {
     new ConfigHandlerST(container);
     SimilsaxRegistry.ITEMS.register(eventBus);
     eventBus.addListener(this::addTabContents);
-    if (FMLEnvironment.dist == Dist.CLIENT) {
-      NeoForge.EVENT_BUS.register(new RenderBlockOverlay(MODID + ":overlay_renderer", ResourceLocation.fromNamespaceAndPath(MODID, "textures/overlay.png"), ItemSimilsax.class)
-          .setAlpha(0.7f));
+    if (FMLEnvironment.getDist() == Dist.CLIENT) {
+      //FLib's confirmed-working 26.1 build (0.2.7/8426319) doesn't have setAlpha(float) yet - that
+      //was added in a later FLib build (0.2.8/8462848) whose RenderBlockOverlay constructor still
+      //uses the pre-26.1 ResourceLocation type and won't compile here.
+      NeoForge.EVENT_BUS.register(new RenderBlockOverlay(MODID + ":overlay_renderer", Identifier.fromNamespaceAndPath(MODID, "textures/overlay.png"), ItemSimilsax.class));
     }
   }
 
